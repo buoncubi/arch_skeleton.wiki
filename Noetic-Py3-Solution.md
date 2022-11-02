@@ -39,7 +39,7 @@ two of which are sub Finite State Machine. This implementation is done to make t
 effect to simplify the synchronization among the ROS-based thread concerning 
 subscribers and action servers.
 
-<<<<<<<<< Add figure >>>>>>>>>>  
+<img src="https://github.com/buoncubi/arch_skeleton/wiki/fsm" width="600">
 
 ## Install and Run the Solution
 
