@@ -29,6 +29,11 @@ This is a simplification made for showing purposes but, for more realistic archi
 a general solution should be used instead. This is important to not make the
 `behaviour` node dependent on the initialization of the robot's position.
 
+In addition, the data shared among several components (e.g., the robot position) 
+has been interfaced through a server/client protocol for showing purposes. 
+However, a publisher/subscriber protocol could be more appropriate in some situations 
+(e.g., the robot's position is updated with high frequency).
+
 <img src="https://github.com/buoncubi/arch_skeleton/wiki/solution_architecture.png" width="1500">
 
 ### The Finite State Machine
@@ -38,6 +43,11 @@ two of which are inner Finite State Machines. This implementation is done to mak
 `execute` function of each node as simple as possible. This approach also has the 
 effect to simplify the synchronization among the ROS-based thread concerning 
 subscribers and action servers.
+
+Note that the graph below does not show loop-like transitions used to make the 
+Finite State Machine robust to unexpected stimuli. However, the actual code 
+implements such a feature to improve the robustness, and you can see more details 
+about it in the documentation of the [code](https://github.com/buoncubi/arch_skeleton/wiki/NoeticPy3-behaviour.py).
 
 <img src="https://github.com/buoncubi/arch_skeleton/wiki/fsm.png" width="600">
 
