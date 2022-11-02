@@ -47,10 +47,10 @@ To install the solution, install the repository first as detailed in the [README
 file. Then, perform the following steps:
 
  1. Create the `scripts/behaviour.py` file.
- 2. Copy on that file the code available [here](-----).
+ 2. Copy on that file the code available [here](https://github.com/buoncubi/arch_skeleton/wiki/NoeticPy3-behaviour.py).
  3. Give running permissions to that file with `chmod +x behaviour.py`.
  4. Create the file `utilities/arch_skeleton/fsm_helper.py`.
- 5. Copy on that file the code available [here](-----).
+ 5. Copy on that file the code available [here](https://github.com/buoncubi/arch_skeleton/wiki/NoeticPy3-fsm_helper.py).
  6. Give running permissions to that file with `chmod +x fsm_helper.py`.
  7. Modify file `utilities/arch_skeleton/architecture_name_mapper.py` in order 
     to add the following two variables
