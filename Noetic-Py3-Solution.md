@@ -2,15 +2,15 @@
 
 ## Rationale
 
-The proposed solution is made by the `behaviour` node, which implement the Finite
-State Machine, and a helper class called `InterfaceHelper`, which only address the 
+The proposed solution is made by the `behaviour` node, which implements the Finite
+State Machine, and a helper class called `InterfaceHelper`, which only addresses the 
 stimulus, i.e., the interface to trigger transitions on the Finite State Machine.
-This approach allow decoupling the Finite State Machine implementation from its 
+This approach allows decoupling the Finite State Machine implementation from its 
 interfaces with the other components of the architecture.
 
-The proposed solution has been implemented such to make the robot reactive to the
+The proposed solution has been implemented to make the robot reactive to the
 stimulus, i.e., battery level, user's speech-based and gesture-based commands. In other
-words, the implementation is such to never block the robot computation. The implemented
+words, the implementation is never blocks the robot's computation. The implemented
 solution has also been designed in order to be robust but further improvements 
 can be done to optimize the computation speed and robustness. 
 
@@ -20,21 +20,21 @@ concurrent requests.
 
 ### The Software Architecture
 
-The figure below show the complete software architecture. This figure connects the
+The figure below shows the complete software architecture. This figure connects the
 components presented in the [README](https://github.com/buoncubi/arch_skeleton/tree/noetic-Py3#software-components) 
 file with the `behaviour` node.
 
-Note that this example relies on the `behaviour` node set the initial position. 
-This is a simplification made fow showing purposes but, for more realistic architectures,
-a general solution should be used instead. This is important to do not make the
+Note that this example relies on the `behaviour` node to set the initial position. 
+This is a simplification made for showing purposes but, for more realistic architectures,
+a general solution should be used instead. This is important to not make the
 `behaviour` node dependent on the initialization of the robot's position.
 
 <img src="https://github.com/buoncubi/arch_skeleton/wiki/solution_architecture.png" width="1500">
 
 ### The Finite State Machine
 
-The figure below show the Finite State Machine, which is made by three main nodes,
-two of which are sub Finite State Machine. This implementation is done to make the
+The figure below shows the Finite State Machine, which is made of three main nodes,
+two of which are inner Finite State Machines. This implementation is done to make the
 `execute` function of each node as simple as possible. This approach also has the 
 effect to simplify the synchronization among the ROS-based thread concerning 
 subscribers and action servers.
@@ -42,6 +42,7 @@ subscribers and action servers.
 <img src="https://github.com/buoncubi/arch_skeleton/wiki/fsm.png" width="600">
 
 ## Install and Run the Solution
+
 
 To install the solution, install the repository first as detailed in the [README](https://github.com/buoncubi/arch_skeleton/tree/noetic-Py3#launching-the-software) 
 file. Then, perform the following steps:
@@ -52,7 +53,7 @@ file. Then, perform the following steps:
  4. Create the file `utilities/arch_skeleton/fsm_helper.py`.
  5. Copy on that file the code available [here](https://github.com/buoncubi/arch_skeleton/wiki/NoeticPy3-fsm_helper.py).
  6. Give running permissions to that file with `chmod +x fsm_helper.py`.
- 7. Modify file `utilities/arch_skeleton/architecture_name_mapper.py` in order 
+ 7. Modify the file `utilities/arch_skeleton/architecture_name_mapper.py` in order 
     to add the following two variables
     ```python
     # The name of the node implementing the Finite State Machine.
@@ -62,10 +63,10 @@ file. Then, perform the following steps:
     # `PARAM_USER_POSE` should be a list of two coordinates ordered as `[x, y]`.
     PARAM_USER_POSE = 'config/user_pose'
     ```
-    Note that a ROS parameter with name `config/user_pose` is already configured 
+    Note that a ROS parameter with the name `config/user_pose` is already configured 
     by the launcher files available in the `launch/` folder.
  8. Add the `behaviour` node to the `launch/manual_sense.launch` and 
-    `launch/random_sense.launch` file by adding 
+    `launch/random_sense.launch` files by adding 
     ```python
     <node pkg = "arch_skeleton"  
           type = "behaviour.py"
@@ -79,6 +80,6 @@ file. Then, perform the following steps:
     been used, this step is not strictly required.
  10. User `roslaunch arch_skeleton manual_sense.launch` or 
      `roslaunch arch_skeleton random_sense.launch` to run the code. Eventually, you
-     might want to run `rosrun smach_viewer smach_viewer.py` to check the behavior.
+     might want to run `rosrun smach_viewer smach_viewer.py` to check the behaviour.
 ---
  
