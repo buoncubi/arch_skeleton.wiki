@@ -29,7 +29,7 @@ This is a simplification made fow showing purposes but, for more realistic archi
 a general solution should be used instead. This is important to do not make the
 `behaviour` node dependent on the initialization of the robot's position.
 
-<img src="https://github.com/buoncubi/arch_skeleton/wiki/fsm.png" width="600">
+<img src="https://github.com/buoncubi/arch_skeleton/wiki/solution_architecture.png" width="1500">
 
 ### The Finite State Machine
 
@@ -39,7 +39,7 @@ two of which are sub Finite State Machine. This implementation is done to make t
 effect to simplify the synchronization among the ROS-based thread concerning 
 subscribers and action servers.
 
-<img src="https://github.com/buoncubi/arch_skeleton/wiki/solution_architecture.png" width="1500">
+<img src="https://github.com/buoncubi/arch_skeleton/wiki/fsm.png" width="600">
 
 ## Install and Run the Solution
 
