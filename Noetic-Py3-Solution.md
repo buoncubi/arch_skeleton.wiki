@@ -34,6 +34,13 @@ has been interfaced through a server/client protocol for showing purposes.
 However, a publisher/subscriber protocol could be more appropriate in some situations 
 (e.g., the robot's position is updated with high frequency).
 
+For showing purposes, the interfaces of the controller are simplified. In particular,
+the controller does not get the robot's pose from the `robot-state` node, which should
+be used in a more realistic implementation to implement a closed-loop controller.
+However, thanks to the modularity of the proposed components it is easy to implement 
+the interfaces for a closed-loop controller. Indeed, it is sufficient to modify the 
+`controller` node in order to perform a request to the `get_pose` server.
+
 <img src="https://github.com/buoncubi/arch_skeleton/wiki/solution_architecture.png" width="1500">
 
 ### The Finite State Machine
